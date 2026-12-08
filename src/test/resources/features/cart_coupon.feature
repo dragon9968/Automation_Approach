@@ -18,6 +18,7 @@ Feature: Cart & Coupon Code Feature
     And the user enters coupon code "INVALID" and clicks Apply
     Then the cart error message should contain "Coupon code \"INVALID\" is not valid."
 
+  @cart_coupon_TC_07
   Scenario: TC_07_Verify_Error_Message_For_Invalid_Quantity
     When the user adds Sony Xperia to the shopping cart
     And the user updates the cart item quantity to "501"

@@ -17,7 +17,7 @@
         <maven.compiler.source>21</maven.compiler.source>
 
         <!-- Global variable for dependencies -->
-        <webdriver.version>4.16.1</webdriver.version>
+        <webdriver.version>4.41.0</webdriver.version>
         <testng.version>7.8.0</testng.version>
         <jackson.version>2.10.0</jackson.version>
         <aspectj.version>1.9.21</aspectj.version>
@@ -79,12 +79,6 @@
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>${webdriver.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-support</artifactId>
             <version>${webdriver.version}</version>
         </dependency>
 
@@ -215,11 +209,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.1.2</version>
+                <version>3.2.5</version>
                 <configuration>
-                    <!-- Run TestNG xml file 
+                    <!-- Run TestNG xml file
                    <suiteXmlFiles>
-                        <suiteXmlFile>src/test/resources/runTest.xml</suiteXmlFile>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
                     </suiteXmlFiles>-->
                     
                      <!-- Run Cucumber -->

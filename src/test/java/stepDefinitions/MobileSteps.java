@@ -23,6 +23,14 @@ public class MobileSteps {
     public MobileSteps() {
     }
 
+    // Hàm bọc an toàn: Chỉ ghi lên Extent Report khi có plugin Extent đang chạy (TestRunner / testng.xml / mvn test)
+    // Nếu bấm Play trực tiếp ở file .feature thì tự động bỏ qua, không gây NullPointerException
+    private void logToExtent(String message) {
+        if (ExtentCucumberAdapter.getCurrentStep() != null) {
+            ExtentCucumberAdapter.addTestStepLog(message);
+        }
+    }
+
     @When("the user navigates to the Mobile list page cleanly")
     public void theUserNavigatesToTheMobileListPageCleanly() {
         this.mobilePage = PageGeneratorManager.getMobilePageTechPanda(DriverManager.getDriver());
@@ -97,8 +105,8 @@ public class MobileSteps {
 
         // Tương tự cho phần kiểm tra giá
         Allure.addAttachment("Actual vs Expected Prices", "Actual: " + actualPrices + "\nExpected: " + expectedPrices);
-        // Dùng cho extend report, Allure report, log4j, logback, slf4j, ... để log ra thông tin step đang thực hiện
-        ExtentCucumberAdapter.addTestStepLog("<b>Actual Prices:</b> " + actualPrices + "<br><b>Expected Prices:</b> " + expectedPrices);
+        logToExtent("<b>Actual Prices:</b> " + actualPrices + "<br><b>Expected Prices:</b> " + expectedPrices);
+
         // 3. So sánh
         Assert.assertEquals(actualPrices, expectedPrices, "🚨 ERROR: Product prices are not sorted from low to high!");
     }
@@ -136,6 +144,10 @@ public class MobileSteps {
         String actualMessage = mobilePage.getCompareSuccessMessage();
         Allure.addAttachment("Compare Success Message",
                 "Expected: " + expectedMessage + "\nActual: " + actualMessage);
+        logToExtent(
+                "<b>Expected Message:</b> " + expectedMessage
+                        + "<br><b>Actual Message:</b> " + actualMessage);
+
         Assert.assertEquals(actualMessage, expectedMessage,
                 "🚨 ERROR: Comparison success message does not match!");
     }
@@ -164,6 +176,14 @@ public class MobileSteps {
                         + "\nPrices: " + actualPrices
                         + "\nSKUs: " + actualSkus
                         + "\nImages: " + actualImageSrcs);
+
+        logToExtent(
+                "<b>Browser:</b> " + hooks.CucumberHooks.CURRENT_BROWSER.get()
+                        + "<br><b>Popup Heading:</b> " + actualHeading
+                        + "<br><b>Actual Names:</b> " + actualNames
+                        + "<br><b>Actual Prices:</b> " + actualPrices
+                        + "<br><b>Actual SKUs:</b> " + actualSkus
+                        + "<br><b>Actual Images:</b> " + actualImageSrcs);
 
         // 3. Đối chiếu từng sản phẩm trong bảng dữ liệu Gherkin
         var expectedProducts = dataTable.asMaps();
@@ -196,6 +216,8 @@ public class MobileSteps {
     @Then("the comparison popup window should be closed")
     public void theComparisonPopupWindowShouldBeClosed() {
         int windowCount = mobilePage.getOpenWindowCount();
+        logToExtent("<b>Remaining Active Windows:</b> " + windowCount);
+
         Assert.assertEquals(windowCount, 1,
                 "🚨 ERROR: Comparison popup window is still open! Active windows: " + windowCount);
     }

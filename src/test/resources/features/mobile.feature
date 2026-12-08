@@ -9,6 +9,7 @@ Feature: Mobile Product Feature
     When the user selects sort by "Name"
     Then the products should be sorted by Name in ascending order
 
+  @mobile_TC_02
   Scenario: TC_02_Verify_Products_Are_Sorted_By_Price_Low_To_High
     When the user selects sort by "Price"
     Then the products should be sorted by Price from Low to High
@@ -23,6 +24,7 @@ Feature: Mobile Product Feature
     And the user clicks on the Sony Xperia product details
     Then the price of Sony Xperia on the detail page should be equal to the price on the list page
 
+  @mobile_TC_08
   Scenario: TC_08_Verify_That_You_Are_Able_To_Compare_Two_Products
     When the user clicks Add to Compare for "Sony Xperia"
     Then the comparison success message "The product Sony Xperia has been added to comparison list." should be displayed

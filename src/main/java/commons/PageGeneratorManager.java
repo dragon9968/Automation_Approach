@@ -31,4 +31,12 @@ public class PageGeneratorManager {
 	public static CartPageObject_Techpanda getCartPageTechPanda(WebDriver driver) {
 		return new CartPageObject_Techpanda(driver);
 	}
+
+	public static pageObjects.components.FooterComponent getFooterComponent(WebDriver driver) {
+		return new pageObjects.components.FooterComponent(driver);
+	}
+
+	public static pageObjects.AdvancedSearchPageObject_Techpanda getAdvancedSearchPageTechPanda(WebDriver driver) {
+		return new pageObjects.AdvancedSearchPageObject_Techpanda(driver);
+	}
 }

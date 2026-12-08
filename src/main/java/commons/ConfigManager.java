@@ -5,17 +5,17 @@ import java.util.Properties;
 
 public class ConfigManager {
     private static Properties prop = new Properties();
-
+    private static String currentEnv;
     static {
         try {
             // 🌟 1. Lấy tham số -Denv từ Maven command line (Mặc định là "dev" nếu không truyền)
-            String env = System.getProperty("env", "dev").toLowerCase();
-            String fileName = "configs/" + env + ".properties";
+            currentEnv = System.getProperty("env", "dev").toUpperCase();
+            String fileName = "configs/" + currentEnv.toLowerCase() + ".properties";
 
             InputStream input = ConfigManager.class.getClassLoader().getResourceAsStream(fileName);
             if (input != null) {
                 prop.load(input);
-                System.out.println("🚀 [CONFIG] Loaded environment configuration: " + env.toUpperCase());
+                System.out.println("🚀 [CONFIG] Loaded environment configuration: " + currentEnv);
             } else {
                 throw new RuntimeException("❌ Không tìm thấy file cấu hình: " + fileName);
             }
@@ -24,6 +24,9 @@ public class ConfigManager {
         }
     }
 
+    public static String getEnv() {
+        return currentEnv;
+    }
     public static String getAppUrl() {
         return prop.getProperty("app.url");
     }
